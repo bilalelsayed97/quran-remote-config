@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 14,
-  "publishedAt": "2026-10-14T20:22:18.000Z",
+  "version": 15,
+  "publishedAt": "2026-11-10T04:11:17.000Z",
   "groups": [],
   "conditions": [
     {
@@ -185,7 +185,7 @@
       "key": "notificationSounds",
       "type": "json",
       "default": {
-        "version": 2,
+        "version": 3,
         "defaultSound": "default_tone",
         "categories": {
           "iqama": [
@@ -308,7 +308,8 @@
             "salahNaby_m_1_id",
             "salahNaby_m_1_ru",
             "salahNaby_m_1_tr",
-            "noti_nabi"
+            "noti_nabi",
+            "kahf"
           ],
           "fast_white": [
             "fasting_white_1_ar",
