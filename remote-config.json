@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 16,
-  "publishedAt": "2026-12-05T04:12:18.170Z",
+  "version": 17,
+  "publishedAt": "2026-12-06T02:04:11.761Z",
   "groups": [],
   "conditions": [
     {
@@ -344,14 +344,14 @@
       "key": "deviceSecurity",
       "type": "json",
       "default": {
-        "rooted": "block",
-        "hooked": "block",
-        "debugged": "block",
-        "emulator": "block",
-        "tampered": "block",
-        "vpn": "block",
-        "proxy": "block",
-        "sniffer": "block"
+        "rooted": "off",
+        "hooked": "off",
+        "debugged": "off",
+        "emulator": "off",
+        "tampered": "off",
+        "vpn": "off",
+        "proxy": "off",
+        "sniffer": "off"
       },
       "description": "Each threat takes off, report or block. Start with report for all 8 for 1–2 weeks, then switch to block the ones that look right in the reports.  Important: this key must be live before you ship an app version with this feature. If it is missing, the app treats every threat as block, so users with a VPN would be blocked.",
       "groupId": null,
