@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 18,
-  "publishedAt": "2026-12-06T07:48:29.354Z",
+  "version": 19,
+  "publishedAt": "2026-12-08T12:23:41.756Z",
   "groups": [],
   "conditions": [
     {
@@ -92,6 +92,11 @@
           "maintenance": false,
           "minVersion": ""
         },
+        "carMedia": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
         "quranPlayer": {
           "hidden": false,
           "maintenance": false,
@@ -141,16 +146,96 @@
           "hidden": false,
           "maintenance": false,
           "minVersion": ""
+        },
+        "faq": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "liteMode": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "walkthrough": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "tilawah": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "reviewPrompt": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "qibla": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "adhanNotifications": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "tafseer": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "quranSearch": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "backgroundSounds": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "lastPlayed": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "pushReminders": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "homeMessages": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "share": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "contact": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
+        },
+        "appIcon": {
+          "hidden": false,
+          "maintenance": false,
+          "minVersion": ""
         }
       },
-      "description": "",
+      "description": "\"description\": \"Sample 1, the whole app in maintenance with a note and an end time: {\\\"app\\\": {\\\"hidden\\\": false, \\\"maintenance\\\": true, \\\"minVersion\\\": \\\"\\\", \\\"message\\\": {\\\"en\\\": \\\"We're moving to a new server.\\\", \\\"ar\\\": \\\"ننقل التطبيق إلى خادم جديد.\\\"}, \\\"until\\\": \\\"2026-12-12T15:00:00+03:00\\\"}}. Sample 2, single features: {\\\"radio\\\": {\\\"hidden\\\": false, \\\"maintenance\\\": true, \\\"minVersion\\\": \\\"\\\"}, \\\"tilawah\\\": {\\\"hidden\\\": true, \\\"maintenance\\\": false, \\\"minVersion\\\": \\\"\\\"}, \\\"hadith\\\": {\\\"hidden\\\": false, \\\"maintenance\\\": false, \\\"minVersion\\\": \\\"5.2.0\\\"}}. hidden removes the buttons, maintenance shows 'under maintenance', minVersion shows 'Update required' to older apps. Only app takes message and until. A missing feature or field means open.\"",
       "groupId": null,
       "overrides": []
     },
     {
       "key": "supportMail",
       "type": "string",
-      "default": "bilalelsayedjr@gmail.com",
+      "default": "contact@getmsulimapp.com",
       "description": "support email",
       "groupId": null,
       "overrides": []
@@ -371,6 +456,87 @@
         {
           "conditionId": "condition_ea4b4b25",
           "value": "1.9.9"
+        }
+      ]
+    },
+    {
+      "key": "whatsNew",
+      "type": "json",
+      "default": {},
+      "description": "",
+      "groupId": null,
+      "overrides": [
+        {
+          "conditionId": "condition_ea4b4b25",
+          "value": {
+            "version": "2.0.0",
+            "en": [
+              "Zikr is now Muslim, with a new look",
+              "Recitation check: recite from memory and see each mistake, word by word",
+              "Athkar, Hisn al-Muslim and tasbeeh",
+              "Hadith library: 17 books, 70,000+ hadith",
+              "Android Auto for Quran and athkar audio",
+              "100+ home-screen widgets",
+              "Share ayahs, athkar and hadith as pictures",
+              "Khatmah planner, goals and streaks",
+              "10 color themes and 26 app icons",
+              "One search for everything",
+              "Improvements and fixes"
+            ],
+            "ar": [
+              "أصبح «ذكر» اسمه «مسلم»، بتصميم جديد",
+              "تسميع التلاوة: سمّع حفظك وشاهد كل خطأ كلمة بكلمة",
+              "الأذكار وحصن المسلم والتسبيح",
+              "مكتبة الحديث: ١٧ كتاباً وأكثر من ٧٠ ألف حديث",
+              "Android Auto: استمع إلى القرآن والأذكار في سيارتك",
+              "أكثر من ١٠٠ ويدجت للشاشة الرئيسية",
+              "شارك الآيات والأذكار والأحاديث صوراً",
+              "خطة الختمة والأهداف وسلسلة الأيام",
+              "١٠ ألوان و٢٦ أيقونة للتطبيق",
+              "بحث واحد لكل شيء",
+              "تحسينات وإصلاحات"
+            ]
+          }
+        },
+        {
+          "conditionId": "condition_c90cd873",
+          "value": {
+            "version": "2.0.0",
+            "ar": [
+              "أصبح «ذكر» اسمه «مسلم»: التطبيق نفسه باسم جديد وتصميم جديد وميزات أكثر، وكل ما حفظته باقٍ كما هو",
+              "تسميع وتصحيح التلاوة: سمّع حفظك من أي آية، و«مسلم» يتابعك كلمة بكلمة ويعلّم كل خطأ. اختر مستوى التصحيح (سهل أو عادي أو متقدّم)، واستمع إلى القارئ أو إلى صوتك، مع ملاحظات التجويد. يعمل بدون إنترنت بعد تحميل المصحف",
+              "الأذكار والأدعية: ٣٥ قسماً، منها أذكار الصباح والمساء مع عدّاد باللمس وتلاوة صوتية، وحصن المسلم كاملاً، والتسبيح بـ١٣٧ صيغة، ومسابقة قصيرة",
+              "مكتبة الحديث: ١٧ كتاباً وأكثر من ٧٠ ألف حديث مع التخريج والحكم على الأحاديث وتراجم الرواة والشرح حيثما توفّرت، ويمكنك تحميل كتاب واحد أو المكتبة كلها",
+              "CarPlay: استمع إلى القرآن والأذكار في سيارتك",
+              "أكثر من ١٠٠ ويدجت للشاشة الرئيسية، وأكثر من ٥٠ ويدجت لشاشة القفل على iOS 17 أو أحدث، وأزرار في مركز التحكم على iOS 18 أو أحدث",
+              "تطبيق Apple Watch: المواقيت وعدّاد التسبيح والأذكار، مع إضافات لوجه الساعة",
+              "خطة الختمة والإحصائيات: أهداف يومية وسلسلة أيام و١١ وساماً",
+              "استوديو المشاركة: شارك الآيات والأذكار والأحاديث صوراً جميلة",
+              "تصميم جديد بـ١٠ ألوان، و٢٦ أيقونة للتطبيق تختار منها",
+              "علامات مرجعية في تصنيفات، وتحميل للمصحف يمكنك إلغاؤه",
+              "بحث شامل في الآيات والتفسير والحديث والأذكار والقرّاء والإذاعات والإعدادات",
+              "شاشة التخزين: أدِر كل التحميلات من مكان واحد",
+              "تواصل معنا من داخل التطبيق",
+              "تحسينات وإصلاحات"
+            ],
+            "en": [
+              "Zikr is now Muslim: the same app with a new name, a new design and more features. Everything you saved is still here",
+              "Recite and get corrected: recite from memory starting at any verse, and Muslim follows you word by word and marks every mistake. Pick how strict it is (Easy, Normal or Advanced), listen to the reciter or to your own voice, with tajweed notes. Works offline after the Mushaf download",
+              "Athkar and duas: 35 sections, including morning and evening athkar with a tap counter and audio, the full Fortress of the Muslim, 137 tasbih phrases and a short quiz",
+              "Hadith library: 17 books and over 70,000 hadith, with sources, gradings, narrator biographies and explanations where available. Download one book or the whole library",
+              "CarPlay: listen to the Quran and athkar in your car",
+              "Over 100 Home Screen widgets, over 50 Lock Screen widgets on iOS 17 or later, and Control Center buttons on iOS 18 or later",
+              "Apple Watch app: prayer times, a tasbih counter and athkar, with watch face complications",
+              "Khatmah plan and insights: daily goals, day streaks and 11 badges",
+              "Share studio: share verses, athkar and hadith as beautiful images",
+              "A new design with 10 colour palettes, and 26 app icons to choose from",
+              "Bookmarks in categories, and a Mushaf download you can cancel",
+              "Search everything: verses, tafseer, hadith, athkar, reciters, radio stations and settings",
+              "Storage screen: manage all your downloads in one place",
+              "Contact us from inside the app",
+              "Improvements and fixes"
+            ]
+          }
         }
       ]
     }
