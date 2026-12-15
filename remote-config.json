@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 20,
-  "publishedAt": "2026-12-08T12:27:41.723Z",
+  "version": 21,
+  "publishedAt": "2026-12-15T13:16:12.522Z",
   "groups": [],
   "conditions": [
     {
@@ -451,11 +451,11 @@
       "overrides": [
         {
           "conditionId": "condition_c90cd873",
-          "value": "1.9.9"
+          "value": "2.0.0"
         },
         {
           "conditionId": "condition_ea4b4b25",
-          "value": "1.9.9"
+          "value": "2.0.0"
         }
       ]
     },
