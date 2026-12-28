@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 24,
-  "publishedAt": "2026-12-28T17:17:07.892Z",
+  "version": 25,
+  "publishedAt": "2026-12-28T22:30:55.956Z",
   "groups": [],
   "conditions": [
     {
@@ -235,7 +235,7 @@
     {
       "key": "supportMail",
       "type": "string",
-      "default": "contact@getmsulimapp.com",
+      "default": "contact@getmuslimapp.com",
       "description": "support email",
       "groupId": null,
       "overrides": []
@@ -545,6 +545,18 @@
           ]
         }
       ]
+    },
+    {
+      "key": "installAccess",
+      "type": "json",
+      "default": {
+        "revision": 1,
+        "checkMinutes": 360,
+        "blocked": []
+      },
+      "description": "Install access. Use the dashboard to block or allow an install. Keep raw IDs out of this file.",
+      "groupId": null,
+      "overrides": []
     }
   ]
 }
