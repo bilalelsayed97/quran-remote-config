@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 22,
-  "publishedAt": "2026-12-20T09:07:17.644Z",
+  "version": 23,
+  "publishedAt": "2026-12-28T17:00:45.557Z",
   "groups": [],
   "conditions": [
     {
@@ -543,6 +543,23 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "reinstallStudy",
+      "type": "boolean",
+      "default": false,
+      "description": "Link usage after reinstall on this platform after policy acceptance.",
+      "groupId": null,
+      "overrides": [
+        {
+          "conditionId": "condition_c90cd873",
+          "value": false
+        },
+        {
+          "conditionId": "condition_ea4b4b25",
+          "value": false
         }
       ]
     }
