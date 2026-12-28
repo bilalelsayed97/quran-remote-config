@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 25,
-  "publishedAt": "2026-12-28T22:30:55.956Z",
+  "version": 26,
+  "publishedAt": "2026-12-28T23:02:29.668Z",
   "groups": [],
   "conditions": [
     {
@@ -555,6 +555,26 @@
         "blocked": []
       },
       "description": "Install access. Use the dashboard to block or allow an install. Keep raw IDs out of this file.",
+      "groupId": null,
+      "overrides": []
+    },
+    {
+      "key": "screenshotProtection",
+      "type": "json",
+      "default": {
+        "mode": "enforce",
+        "reviewCount": 5,
+        "reviewMinutes": 1,
+        "warningCount": 5,
+        "warningScreens": 3,
+        "warningMinutes": 15,
+        "blockCount": 10,
+        "blockScreens": 6,
+        "blockMinutes": 30,
+        "lockHours": 24,
+        "excludedScreens": []
+      },
+      "description": "Modes: off, monitor, enforce. Review only flags activity. Warning and block need both counts in the time window. Use screen names for extra exclusions.",
       "groupId": null,
       "overrides": []
     }
