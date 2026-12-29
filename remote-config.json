@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 26,
-  "publishedAt": "2026-12-28T23:02:29.668Z",
+  "version": 27,
+  "publishedAt": "2026-12-29T15:42:45.234Z",
   "groups": [],
   "conditions": [
     {
@@ -38,7 +38,16 @@
       "default": "1.9.9",
       "description": "",
       "groupId": null,
-      "overrides": []
+      "overrides": [
+        {
+          "conditionId": "condition_c90cd873",
+          "value": "1.9.9"
+        },
+        {
+          "conditionId": "condition_ea4b4b25",
+          "value": "2.0.1"
+        }
+      ]
     },
     {
       "key": "softUpdate",
@@ -455,7 +464,7 @@
         },
         {
           "conditionId": "condition_ea4b4b25",
-          "value": "2.0.1"
+          "value": "2.0.2"
         }
       ]
     },
@@ -469,6 +478,26 @@
         {
           "conditionId": "condition_ea4b4b25",
           "value": [
+            {
+              "version": "2.0.1",
+              "date": "2026-12-29",
+              "en": [
+                "Added an electronic Tasbih counter with customizable Dhikr, goals, and automatic progress saving.",
+                "Improved Quran recitation correction accuracy and reading tracking.",
+                "Added Performance Mode for smoother use on lower-end devices.",
+                "Redesigned the Adhan screen and added support for 12-hour time format.",
+                "Added options to play the Adhan or use vibration only in silent mode.",
+                "Bug fixes and improvements to app performance and stability."
+              ],
+              "ar": [
+                "إضافة السبحة الإلكترونية مع إمكانية تخصيص الأذكار وتحديد الأهداف وحفظ التقدم تلقائيًا.",
+                "تحسين دقة تصحيح التلاوة ومتابعة قراءة القرآن الكريم.",
+                "إضافة وضع الأداء لتجربة استخدام أكثر سلاسة على الأجهزة محدودة الإمكانات.",
+                "إعادة تصميم شاشة الأذان ودعم عرض الوقت بنظام ١٢ ساعة.",
+                "إضافة خيارات لتشغيل صوت الأذان أو الاكتفاء بالاهتزاز أثناء تفعيل الوضع الصامت.",
+                "إصلاح المشكلات والأخطاء وتحسين أداء التطبيق واستقراره."
+              ]
+            },
             {
               "version": "2.0.0",
               "date": "2026-12-08",
