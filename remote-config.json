@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 28,
-  "publishedAt": "2026-12-31T04:02:21.469Z",
+  "version": 29,
+  "publishedAt": "2026-12-31T04:07:24.105Z",
   "groups": [],
   "conditions": [
     {
@@ -45,7 +45,7 @@
         },
         {
           "conditionId": "condition_ea4b4b25",
-          "value": "2.0.1"
+          "value": "2.0.2"
         }
       ]
     },
