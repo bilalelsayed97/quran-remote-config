@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 29,
-  "publishedAt": "2026-12-31T04:07:24.105Z",
+  "version": 30,
+  "publishedAt": "2026-12-31T17:54:15.816Z",
   "groups": [],
   "conditions": [
     {
@@ -439,7 +439,7 @@
       "type": "json",
       "default": {
         "rooted": "block",
-        "hooked": "block",
+        "hooked": "report",
         "debugged": "block",
         "emulator": "block",
         "tampered": "block",
