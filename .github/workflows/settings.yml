@@ -1,0 +1,108 @@
+name: Update encrypted settings
+on:
+  push:
+    branches: [main]
+    paths: ['remote-config.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remote-config-v2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'bilalelsayed97/quran-remote-config' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check and publish the encrypted file
+        env:
+          PUBLISH_KEY: ${{ secrets.MUSLIM_CONFIG_PUBLISH_V2 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import {strict as check} from 'node:assert';
+          import {createCipheriv,createDecipheriv,createPrivateKey,createPublicKey,randomBytes,sign,verify} from 'node:crypto';
+
+          const repo='bilalelsayed97/quran-remote-config';
+          const source='remote-config.json';
+          const output='remote-config-v2.bin';
+          const tag=Buffer.from('MRC2');
+          const limit=1_048_576;
+          const from64=s=>Buffer.from(s,'base64');
+
+          async function run(){
+            check.equal(process.env.GITHUB_REPOSITORY,repo);
+            check.equal(process.env.GITHUB_REF,'refs/heads/main');
+            const credentials=JSON.parse(process.env.PUBLISH_KEY);
+            const key=from64(credentials.aes);
+            const signer=createPrivateKey({key:from64(credentials.signing),type:'pkcs8',format:'der'});
+            const verifier=createPublicKey(signer);
+            check.equal(signer.asymmetricKeyType,'ed25519');
+            check.equal(key.length,32);
+
+            async function api(path,body,method){
+              const response=await fetch('https://api.github.com/repos/'+repo+path,{
+                method:method??(body?'POST':'GET'),redirect:'error',signal:AbortSignal.timeout(25000),
+                headers:{Authorization:'Bearer '+process.env.GH_TOKEN,'User-Agent':'Muslim-config','Content-Type':'application/json'},
+                body:body&&JSON.stringify(body)
+              });
+              if(!response.ok)throw Error('GitHub request failed');
+              return response.json();
+            }
+            function decode(file){
+              check.ok(file.length>96&&file.length<=limit&&file.subarray(0,4).equals(tag));
+              const message=file.subarray(0,-64);
+              check.ok(verify(null,message,verifier,file.subarray(-64)));
+              const decipher=createDecipheriv('aes-256-gcm',key,message.subarray(4,16));
+              decipher.setAAD(tag);
+              decipher.setAuthTag(message.subarray(-16));
+              return Buffer.concat([decipher.update(message.subarray(16,-16)),decipher.final()]);
+            }
+            function encode(raw){
+              const nonce=randomBytes(12);
+              const cipher=createCipheriv('aes-256-gcm',key,nonce);
+              cipher.setAAD(tag);
+              const message=Buffer.concat([tag,nonce,cipher.update(raw),cipher.final(),cipher.getAuthTag()]);
+              return Buffer.concat([message,sign(null,message,signer)]);
+            }
+            const head=await api('/git/ref/heads/main');
+            const parent=head.object.sha;
+            const base=await api('/git/commits/'+parent);
+            const tree=await api('/git/trees/'+base.tree.sha);
+            check.ok(!tree.truncated);
+            const entry=name=>tree.tree.find(item=>item.path===name);
+            async function get(item){
+              check.ok(item.type==='blob'&&item.mode==='100644'&&item.size>0&&item.size<=limit);
+              const blob=await api('/git/blobs/'+item.sha);
+              check.equal(blob.encoding,'base64');
+              return from64(blob.content);
+            }
+            const raw=await get(entry(source));
+            const doc=JSON.parse(raw);
+            check.equal(doc.schemaVersion,1);
+            check.ok(Number.isSafeInteger(doc.version)&&doc.version>0);
+            check.ok(Array.isArray(doc.conditions)&&Array.isArray(doc.parameters)&&Array.isArray(doc.groups));
+            check.ok(doc.parameters.every(p=>typeof p.key==='string'&&p.key&&typeof p.type==='string'&&Array.isArray(p.overrides)));
+            check.equal(new Set(doc.parameters.map(p=>p.key)).size,doc.parameters.length);
+            if(entry(output)){
+              const old=decode(await get(entry(output)));
+              if(old.equals(raw)){console.log('Both files match version '+doc.version);return}
+              check.ok(JSON.parse(old).version<doc.version);
+            }
+            const bytes=encode(raw);
+            check.ok(decode(bytes).equals(raw));
+            const blob=await api('/git/blobs',{encoding:'base64',content:bytes.toString('base64')});
+            check.ok(decode(await get({type:'blob',mode:'100644',size:bytes.length,sha:blob.sha})).equals(raw));
+            const next=await api('/git/trees',{base_tree:base.tree.sha,tree:[{path:output,mode:'100644',type:'blob',sha:blob.sha}]});
+            const owner={name:'Bilal Elsayed',email:'133275598+bilalelsayed97@users.noreply.github.com'};
+            const commit=await api('/git/commits',{message:'Update encrypted settings to version '+doc.version,tree:next.sha,parents:[parent],author:owner,committer:owner});
+            // If a newer save won the race, never replace it. The next run reads main.
+            await api('/git/refs/heads/main',{sha:commit.sha,force:false},'PATCH');
+            console.log('Verified and published encrypted version '+doc.version);
+          }
+          run().catch(()=>{console.error('Publish failed. Check the source version and key, then run again.');process.exitCode=1});
+          JS
