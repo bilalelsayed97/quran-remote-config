@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 42,
-  "publishedAt": "2027-01-01T19:02:43.061Z",
+  "version": 43,
+  "publishedAt": "2027-01-01T19:03:57.756Z",
   "groups": [],
   "conditions": [
     {
@@ -619,7 +619,8 @@
         "readers": 1,
         "durations": 1,
         "sounds": 1,
-        "model": 1
+        "model": 1,
+        "library": 1
       },
       "description": "Content versions for test builds only.",
       "groupId": null,
