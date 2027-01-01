@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 32,
-  "publishedAt": "2027-01-01T18:03:32.821Z",
+  "version": 33,
+  "publishedAt": "2027-01-01T18:40:39.726Z",
   "groups": [],
   "conditions": [
     {
@@ -611,7 +611,8 @@
       "key": "contentPreviewVersions",
       "type": "json",
       "default": {
-        "alerts": 1
+        "alerts": 1,
+        "athkar": 1
       },
       "description": "Content versions for test builds only.",
       "groupId": null,
