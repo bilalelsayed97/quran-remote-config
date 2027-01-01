@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 50,
-  "publishedAt": "2027-01-01T21:50:45.484Z",
+  "version": 51,
+  "publishedAt": "2027-01-01T21:50:52.578Z",
   "groups": [],
   "conditions": [
     {
@@ -612,7 +612,7 @@
       "type": "json",
       "default": {
         "alerts": 1,
-        "athkar": 4,
+        "athkar": 5,
         "hadith": 5,
         "quran": 2,
         "translations": 2,
