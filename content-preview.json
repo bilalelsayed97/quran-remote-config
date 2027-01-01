@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 34,
-  "publishedAt": "2027-01-01T18:40:45.960Z",
+  "version": 35,
+  "publishedAt": "2027-01-01T18:40:50.928Z",
   "groups": [],
   "conditions": [
     {
@@ -613,7 +613,8 @@
       "default": {
         "alerts": 1,
         "athkar": 1,
-        "hadith": 1
+        "hadith": 1,
+        "quran": 1
       },
       "description": "Content versions for test builds only.",
       "groupId": null,
