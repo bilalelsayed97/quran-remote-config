@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 36,
-  "publishedAt": "2027-01-01T18:40:57.247Z",
+  "version": 37,
+  "publishedAt": "2027-01-01T18:41:04.473Z",
   "groups": [],
   "conditions": [
     {
@@ -615,7 +615,8 @@
         "athkar": 1,
         "hadith": 1,
         "quran": 1,
-        "translations": 1
+        "translations": 1,
+        "readers": 1
       },
       "description": "Content versions for test builds only.",
       "groupId": null,
