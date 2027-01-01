@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 38,
-  "publishedAt": "2027-01-01T18:41:11.577Z",
+  "version": 39,
+  "publishedAt": "2027-01-01T18:42:16.229Z",
   "groups": [],
   "conditions": [
     {
@@ -617,7 +617,8 @@
         "quran": 1,
         "translations": 1,
         "readers": 1,
-        "durations": 1
+        "durations": 1,
+        "sounds": 1
       },
       "description": "Content versions for test builds only.",
       "groupId": null,
